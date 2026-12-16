@@ -1,124 +1,273 @@
 ---
 import Search from "@/components/Search.astro";
 import ThemeToggle from "@/components/ThemeToggle.astro";
-import { menuLinks } from "@/site.config";
-import { siteConfig } from "../../site.config";
+import { menuLinks, siteConfig } from "@/site.config";
 ---
 
-<header
-	class:list={["group relative mb-28 flex items-center", siteConfig.showLogo && "sm:ps-18"]}
-	id="main-header"
->
-	<div class="flex sm:flex-col sm:items-start">
+<header id="main-header" class="sticky top-0 z-40 mt-26 mb-13 sm:mt-24 sm:mb-12">
+	<div class="header-brand-slot">
 		<a
 			aria-current={Astro.url.pathname === "/" ? "page" : false}
-			class="inline-flex items-center sm:relative sm:inline-block sm:grayscale sm:hover:filter-none"
+			class="header-brand text-accent-2 font-bold"
 			href="/"
 		>
 			{
 				siteConfig.showLogo && (
-					<svg
-						aria-hidden="true"
-						class="me-3 h-10 w-6 sm:absolute sm:-inset-s-18 sm:me-0 sm:h-20 sm:w-12"
-						fill="none"
-						focusable="false"
-						viewBox="0 0 272 480"
-						xmlns="http://www.w3.org/2000/svg"
-					>
-						<path
-							fill="#cdffb8"
-							d="M181.334 93.333v-40L226.667 80v40zM136.001 53.333 90.667 26.667v426.666L136.001 480zM45.333 220 0 193.334v140L45.333 360z"
-						/>
-						<path
-							fill="#d482ab"
-							d="M90.667 26.667 136.001 0l45.333 26.667-45.333 26.666zM181.334 53.33l45.333-26.72L272 53.33 226.667 80zM136 240l-45.333-26.67v53.34zM0 193.33l45.333-26.72 45.334 26.72L45.333 220zM181.334 93.277 226.667 120l-45.333 26.67z"
-						/>
-						<path
-							fill="#2abc89"
-							d="m136 53.333 45.333-26.666v120L226.667 120V80L272 53.333V160l-90.667 53.333v240L136 480V306.667L45.334 360V220l45.333-26.667v73.334L136 240z"
-						/>
-					</svg>
+					<img class="header-logo" src="/icon.png" alt="" width="80" height="80" />
 				)
 			}
-			<span class="text-accent-2 text-xl font-bold sm:text-2xl">{siteConfig.title}</span>
+			<span>{siteConfig.title}</span>
 		</a>
-		<nav
-			aria-label="Main"
-			class="bg-global-bg absolute -inset-x-4 top-12 hidden flex-col divide-y px-2 py-4 group-[.menu-open]:z-50 group-[.menu-open]:flex sm:static sm:z-auto sm:-ms-4 sm:mt-1 sm:flex sm:flex-row sm:divide-x sm:divide-y-0 sm:bg-transparent sm:p-0"
-			id="navigation-menu"
-		>
-			{
-				menuLinks.map((link) => (
-					<a
-						aria-current={Astro.url.pathname === link.path ? "page" : false}
-						class="text-accent px-2 py-4 font-semibold sm:px-4 sm:py-0 sm:underline-offset-2 sm:hover:underline"
-						href={link.path}
-					>
-						{link.title}
-					</a>
-				))
-			}
-		</nav>
 	</div>
-	<Search />
-	<ThemeToggle />
-	<mobile-button>
-		<button
-			aria-expanded="false"
-			aria-haspopup="menu"
-			class="group relative ms-4 h-7 w-7 sm:invisible sm:hidden"
-			id="toggle-navigation-menu"
-			type="button"
-		>
-			<span class="sr-only">Open main menu</span>
-			<svg
-				aria-hidden="true"
-				class="absolute start-1/2 top-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 transition-all group-aria-expanded:scale-0 group-aria-expanded:opacity-0"
-				fill="none"
-				focusable="false"
-				id="line-svg"
-				stroke="currentColor"
-				stroke-width="1.5"
-				viewBox="0 0 24 24"
-				xmlns="http://www.w3.org/2000/svg"
+	<div class="header-toolbar">
+		<div class="header-toolbar-content">
+			<nav aria-label="Main" class="header-links divide-y sm:divide-y-0" id="navigation-menu">
+				{
+					menuLinks.map((link) => (
+						<a
+							aria-current={Astro.url.pathname === link.path ? "page" : false}
+							class="text-accent px-2 py-4 font-semibold sm:py-0 sm:underline-offset-2 sm:hover:underline"
+							href={link.path}
+						>
+							{link.title}
+						</a>
+					))
+				}
+			</nav>
+			<Search />
+			<ThemeToggle />
+			<button
+				aria-controls="navigation-menu"
+				aria-expanded="false"
+				class="header-menu-toggle group relative"
+				id="toggle-navigation-menu"
+				type="button"
 			>
-				<path d="M3.75 9h16.5m-16.5 6.75h16.5" stroke-linecap="round" stroke-linejoin="round"
-				></path>
-			</svg>
-			<svg
-				aria-hidden="true"
-				class="text-accent absolute start-1/2 top-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 scale-0 opacity-0 transition-all group-aria-expanded:scale-100 group-aria-expanded:opacity-100"
-				fill="none"
-				focusable="false"
-				id="cross-svg"
-				stroke="currentColor"
-				stroke-width="1.5"
-				viewBox="0 0 24 24"
-				xmlns="http://www.w3.org/2000/svg"
-			>
-				<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"></path>
-			</svg>
-		</button>
-	</mobile-button>
+				<span class="sr-only">Open main menu</span>
+				<svg
+					aria-hidden="true"
+					class="absolute start-1/2 top-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 transition-all group-aria-expanded:scale-0 group-aria-expanded:opacity-0"
+					fill="none"
+					focusable="false"
+					id="line-svg"
+					stroke="currentColor"
+					stroke-width="1.5"
+					viewBox="0 0 24 24"
+					xmlns="http://www.w3.org/2000/svg"
+				>
+					<path d="M3.75 9h16.5m-16.5 6.75h16.5" stroke-linecap="round" stroke-linejoin="round"
+					></path>
+				</svg>
+				<svg
+					aria-hidden="true"
+					class="text-accent absolute start-1/2 top-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 scale-0 opacity-0 transition-all group-aria-expanded:scale-100 group-aria-expanded:opacity-100"
+					fill="none"
+					focusable="false"
+					id="cross-svg"
+					stroke="currentColor"
+					stroke-width="1.5"
+					viewBox="0 0 24 24"
+					xmlns="http://www.w3.org/2000/svg"
+				>
+					<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"></path>
+				</svg>
+			</button>
+		</div>
+	</div>
 </header>
 
-<script>
-	import { toggleClass } from "@/utils/domElement";
+<style>
+	header {
+		--header-inset: 1rem;
+		--brand-height: 4.5rem;
+		--brand-icon-size: 4rem;
+		--brand-title-size: 1.5rem;
+		--brand-remaining: calc(1 - var(--header-progress, 0));
+		--brand-expansion: var(--brand-remaining);
+		pointer-events: none;
+	}
 
-	class MobileNavBtn extends HTMLElement {
-		#menuOpen: boolean = false;
+	header::before {
+		position: fixed;
+		inset: 0 0 auto;
+		block-size: var(--header-compact-height);
+		background-color: var(--color-global-bg);
+		content: "";
+	}
 
-		connectedCallback() {
-			const headerEl = document.getElementById("main-header")!;
-			const mobileButtonEl = this.querySelector<HTMLButtonElement>("button");
+	.header-brand-slot {
+		block-size: var(--brand-height);
+	}
 
-			mobileButtonEl?.addEventListener("click", () => {
-				if (headerEl) toggleClass(headerEl, "menu-open");
-				this.#menuOpen = !this.#menuOpen;
-				mobileButtonEl.setAttribute("aria-expanded", this.#menuOpen.toString());
-			});
+	.header-brand {
+		position: relative;
+		z-index: 1;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		block-size: calc(
+			var(--header-compact-height) + (var(--brand-height) - var(--header-compact-height)) *
+				var(--brand-expansion)
+		);
+		font-size: calc(1.25rem + (var(--brand-title-size) - 1.25rem) * var(--brand-expansion));
+		line-height: 1.25;
+		white-space: nowrap;
+		pointer-events: auto;
+	}
+
+	.header-logo {
+		--logo-size: calc(2rem + (var(--brand-icon-size) - 2rem) * var(--brand-expansion));
+		flex: none;
+		inline-size: var(--logo-size);
+		block-size: var(--logo-size);
+		border-radius: 50%;
+		object-fit: contain;
+	}
+
+	.header-toolbar {
+		position: fixed;
+		inset: 0 0 auto;
+		z-index: 2;
+	}
+
+	.header-toolbar-content {
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		max-inline-size: 48rem;
+		block-size: var(--header-compact-height);
+		margin-inline: auto;
+		padding-inline: var(--header-inset);
+		pointer-events: auto;
+	}
+
+	.header-links {
+		position: absolute;
+		inset: 100% 0 auto;
+		display: none;
+		flex-direction: column;
+		padding: 1rem 0.5rem;
+		background-color: var(--color-global-bg);
+	}
+
+	[data-menu-open] .header-links {
+		display: flex;
+	}
+
+	@media (width < 40rem) {
+		[data-menu-open]:not([data-brand-compact]) .header-brand {
+			visibility: hidden;
 		}
 	}
 
-	customElements.define("mobile-button", MobileNavBtn);
+	.header-toolbar-content :global(#search) {
+		flex: none;
+		margin-inline-start: 0.5rem;
+	}
+
+	.header-toolbar-content :global(theme-toggle) {
+		flex: none;
+		margin-inline-start: 0.25rem;
+	}
+
+	.header-menu-toggle {
+		flex: none;
+		inline-size: 1.75rem;
+		block-size: 1.75rem;
+		margin-inline-start: 1rem;
+		cursor: pointer;
+	}
+
+	@media (width < 22rem) {
+		header {
+			--header-inset: 0.75rem;
+			--brand-expansion: calc(var(--brand-remaining) * var(--brand-remaining));
+		}
+
+		.header-menu-toggle {
+			margin-inline-start: 0.25rem;
+		}
+	}
+
+	@media (width >= 40rem) {
+		header {
+			--header-inset: 2rem;
+			--brand-height: 5rem;
+			--brand-icon-size: 5rem;
+			--brand-title-size: 1.625rem;
+		}
+
+		.header-brand {
+			gap: 0.75rem;
+		}
+
+		.header-links {
+			position: static;
+			display: flex;
+			flex-direction: row;
+			padding: 0;
+			font-size: 0.875rem;
+		}
+
+		.header-links a {
+			padding-inline: 0.75rem;
+		}
+
+		.header-links a + a {
+			border-inline-start: 1px solid color-mix(in oklab, var(--color-global-text) 25%, transparent);
+		}
+
+		.header-toolbar-content :global(#search),
+		.header-toolbar-content :global(theme-toggle) {
+			margin-inline-start: 1rem;
+		}
+
+		.header-menu-toggle {
+			display: none;
+		}
+	}
+</style>
+
+<script>
+	const header = document.getElementById("main-header");
+	const menuToggle = header?.querySelector<HTMLButtonElement>(".header-menu-toggle");
+
+	if (header) {
+		const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+		let shrinkDistance = 1;
+		let previousProgress = -1;
+
+		const updateBrand = () => {
+			const progress = Math.min(Math.max(window.scrollY / shrinkDistance, 0), 1);
+			const visibleProgress = reducedMotion.matches ? Number(progress === 1) : progress;
+			if (visibleProgress === previousProgress) return;
+
+			header.style.setProperty("--header-progress", String(visibleProgress));
+			header.toggleAttribute("data-brand-compact", visibleProgress === 1);
+			previousProgress = visibleProgress;
+		};
+
+		const measureHeader = () => {
+			shrinkDistance = Number.parseFloat(getComputedStyle(header).marginBlockStart) || 1;
+			updateBrand();
+		};
+
+		measureHeader();
+		window.addEventListener("scroll", updateBrand, { passive: true });
+		window.addEventListener("resize", measureHeader);
+		window.addEventListener("pageshow", measureHeader);
+		reducedMotion.addEventListener("change", updateBrand);
+
+		menuToggle?.addEventListener("click", () => {
+			const open = header.toggleAttribute("data-menu-open");
+			menuToggle.setAttribute("aria-expanded", String(open));
+		});
+		header.addEventListener("keydown", (event) => {
+			if (event.key !== "Escape" || !header.hasAttribute("data-menu-open")) return;
+
+			header.removeAttribute("data-menu-open");
+			menuToggle?.setAttribute("aria-expanded", "false");
+			menuToggle?.focus();
+		});
+	}
 </script>

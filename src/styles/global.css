@@ -65,6 +65,8 @@
 	html {
 		color-scheme: light dark;
 		accent-color: var(--color-accent);
+		--header-compact-height: 3rem;
+		scroll-padding-block-start: var(--header-compact-height);
 		scrollbar-gutter: stable;
 		--color-code-separator: light-dark(#ddd, #404040);
 		--color-code-highlight: light-dark(#ebebeb, #262626);
