@@ -36,7 +36,7 @@ const pinnedPosts = allPostsByDate
 				<h2 class="title mb-6 text-xl">Pinned Posts</h2>
 				<ul class="space-y-4" role="list">
 					{pinnedPosts.map((p) => (
-						<li class="grid gap-1 sm:grid-cols-[auto_1fr]">
+						<li class="grid sm:grid-cols-[auto_1fr]">
 							<PostPreview post={p} />
 						</li>
 					))}
@@ -49,7 +49,7 @@ const pinnedPosts = allPostsByDate
 		<ul class="space-y-4" role="list">
 			{
 				latestPosts.map((p) => (
-					<li class="grid gap-1 sm:grid-cols-[auto_1fr]">
+					<li class="grid sm:grid-cols-[auto_1fr]">
 						<PostPreview post={p} />
 					</li>
 				))
