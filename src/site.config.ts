@@ -1,4 +1,4 @@
-import type { AstroExpressiveCodeOptions } from "astro-expressive-code";
+import type { AstroExpressiveCodeOptions, ExpressiveCodeTheme } from "astro-expressive-code";
 import type { SiteConfig } from "@/types";
 
 export const siteConfig: SiteConfig = {
@@ -48,31 +48,40 @@ export const menuLinks: { path: string; title: string }[] = [
 ];
 
 // https://expressive-code.com/reference/configuration/
+const codeBackground = ({ theme }: { theme: ExpressiveCodeTheme }) =>
+	theme.type === "dark" ? "#171717" : "#f5f5f5";
+
 export const expressiveCodeOptions: AstroExpressiveCodeOptions = {
 	styleOverrides: {
-		borderRadius: "4px",
+		// Colors and frame treatments adapted from starlight-theme-black (MIT).
+		borderRadius: "0.875rem",
+		borderColor: "transparent",
+		codeBackground,
 		codeFontFamily:
 			'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
 		codeFontSize: "0.875rem",
-		codeLineHeight: "1.7142857rem",
+		codeLineHeight: "1.65",
 		codePaddingInline: "1rem",
+		gutterBorderWidth: "0px",
 		frames: {
 			frameBoxShadowCssValue: "none",
+			inlineButtonBorderOpacity: "0",
+			editorBackground: codeBackground,
+			editorTabBarBackground: codeBackground,
+			editorActiveTabBackground: codeBackground,
+			editorActiveTabIndicatorTopColor: "transparent",
+			editorTabBarBorderBottomColor: "var(--color-code-separator)",
+			editorActiveTabIndicatorBottomColor: "var(--color-code-separator)",
+			terminalBackground: codeBackground,
+			terminalTitlebarBorderBottomColor: "transparent",
+		},
+		textMarkers: {
+			markBackground: "var(--color-code-highlight)",
+			markBorderColor: "var(--color-code-separator)",
 		},
 		uiLineHeight: "inherit",
 	},
-	themeCssSelector(theme, { styleVariants }) {
-		// If one dark and one light theme are available
-		// generate theme CSS selectors compatible with cactus-theme dark mode switch
-		if (styleVariants.length >= 2) {
-			const baseTheme = styleVariants[0]?.theme;
-			const altTheme = styleVariants.find((v) => v.theme.type !== baseTheme?.type)?.theme;
-			if (theme === baseTheme || theme === altTheme) return `[data-theme='${theme.type}']`;
-		}
-		// return default selector
-		return `[data-theme="${theme.name}"]`;
-	},
-	// One dark, one light theme => https://expressive-code.com/guides/themes/#available-themes
-	themes: ["dracula", "github-light"],
+	themes: ["github-dark-default", "github-light-default"],
+	themeCssSelector: (theme) => `[data-theme="${theme.type}"]`,
 	useThemedScrollbars: false,
 };

@@ -66,6 +66,9 @@
 		color-scheme: light dark;
 		accent-color: var(--color-accent);
 		scrollbar-gutter: stable;
+		--color-code-separator: light-dark(#ddd, #404040);
+		--color-code-highlight: light-dark(#ebebeb, #262626);
+		--color-inline-code-surface: light-dark(#f5f5f5, #171717);
 
 		&[data-theme="light"] {
 			color-scheme: light;
@@ -94,6 +97,17 @@
 			--color-quote var(--color-mode-transition-duration) var(--color-mode-transition-easing);
 	}
 
+	a {
+		--link-underline-color: light-dark(currentColor, #fff);
+		text-decoration-color: var(--link-underline-color);
+
+		@media (hover: hover) {
+			&:hover {
+				--link-underline-color: var(--color-accent);
+			}
+		}
+	}
+
 	:target {
 		scroll-margin-block: 5ex;
 	}
@@ -120,22 +134,58 @@
 	@import "./components/github-card.css";
 
 	.cactus-link {
-		@apply hover:decoration-link underline underline-offset-2 hover:decoration-2;
+		@apply underline underline-offset-2 hover:decoration-2;
 	}
 
 	.title {
 		@apply text-accent-2 text-2xl font-semibold;
+	}
+
+	.article-prose {
+		h1 {
+			--heading-marker: "#";
+		}
+		h2 {
+			--heading-marker: "##";
+		}
+		h3 {
+			--heading-marker: "###";
+		}
+		h4 {
+			--heading-marker: "####";
+		}
+		h5 {
+			--heading-marker: "#####";
+		}
+		h6 {
+			--heading-marker: "######";
+		}
+
+		:is(h1, h2, h3, h4, h5, h6)::before {
+			content: var(--heading-marker) / "";
+			display: inline-block;
+			margin-inline-end: 0.4em;
+			color: var(--color-muted);
+			font-family: var(--font-mono);
+		}
+
+		:is(h1, h2, h3, h4, h5, h6):is(:hover, :focus-within)::before {
+			color: var(--color-accent);
+		}
 	}
 }
 
 @utility prose {
 	--tw-prose-body: var(--color-global-text);
 	--tw-prose-bold: var(--color-global-text);
+	--tw-prose-counters: var(--color-global-text);
 	--tw-prose-bullets: var(--color-global-text);
 	--tw-prose-code: var(--color-global-text);
 	--tw-prose-headings: var(--color-accent-2);
 	--tw-prose-hr: 0.5px dashed #666;
+	--tw-prose-kbd: var(--color-global-text);
+	--tw-prose-kbd-shadows: light-dark(rgb(0 0 0 / 12%), rgb(255 255 255 / 22%));
 	--tw-prose-links: var(--color-global-text);
 	--tw-prose-quotes: var(--color-quote);
-	--tw-prose-th-borders: #666;
+	--tw-prose-th-borders: light-dark(#ddd, #404040);
 }
