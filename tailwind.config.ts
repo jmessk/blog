@@ -25,7 +25,7 @@ export default {
 							fontWeight: "400",
 						},
 						kbd: {
-							backgroundColor: "light-dark(#f5f5f5, #2e2e2e)",
+							backgroundColor: "var(--color-key-surface)",
 						},
 						hr: {
 							borderTopStyle: "dashed",

@@ -1,4 +1,4 @@
-import type { AstroExpressiveCodeOptions, ExpressiveCodeTheme } from "astro-expressive-code";
+import type { AstroExpressiveCodeOptions } from "astro-expressive-code";
 import type { SiteConfig } from "@/types";
 
 export const siteConfig: SiteConfig = {
@@ -48,8 +48,7 @@ export const menuLinks: { path: string; title: string }[] = [
 ];
 
 // https://expressive-code.com/reference/configuration/
-const codeBackground = ({ theme }: { theme: ExpressiveCodeTheme }) =>
-	theme.type === "dark" ? "#171717" : "#f5f5f5";
+const codeBackground = "var(--color-code-tab-background)";
 
 export const expressiveCodeOptions: AstroExpressiveCodeOptions = {
 	styleOverrides: {
@@ -67,17 +66,23 @@ export const expressiveCodeOptions: AstroExpressiveCodeOptions = {
 			frameBoxShadowCssValue: "none",
 			inlineButtonBorderOpacity: "0",
 			editorBackground: codeBackground,
-			editorTabBarBackground: codeBackground,
+			editorTabBarBackground: "var(--color-code-tab-background)",
 			editorActiveTabBackground: codeBackground,
 			editorActiveTabIndicatorTopColor: "transparent",
 			editorTabBarBorderBottomColor: "var(--color-code-separator)",
 			editorActiveTabIndicatorBottomColor: "var(--color-code-separator)",
 			terminalBackground: codeBackground,
+			terminalTitlebarBackground: "var(--color-terminal-header)",
+			terminalTitlebarDotsForeground: "var(--color-terminal-dots)",
 			terminalTitlebarBorderBottomColor: "transparent",
 		},
 		textMarkers: {
 			markBackground: "var(--color-code-highlight)",
 			markBorderColor: "var(--color-code-separator)",
+			insBackground: "var(--color-diff-insert)",
+			delBackground: "var(--color-diff-delete)",
+			insDiffIndicatorColor: "var(--color-diff-insert-indicator)",
+			delDiffIndicatorColor: "var(--color-diff-delete-indicator)",
 		},
 		uiLineHeight: "inherit",
 	},
