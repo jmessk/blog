@@ -85,8 +85,6 @@ dialog.pf-modal::backdrop {
 	}
 }
 
-.pf-keyboard-hints {
-	kbd {
-		color: var(--color-zinc-800);
-	}
+pagefind-modal-footer {
+	display: none;
 }

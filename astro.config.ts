@@ -1,4 +1,6 @@
 import fs from "node:fs";
+import type { IncomingMessage, ServerResponse } from "node:http";
+import path from "node:path";
 import { satteri, satteriHeadingIdsPlugin } from "@astrojs/markdown-satteri";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
@@ -78,9 +80,43 @@ export default defineConfig({
 		}),
 	},
 	vite: {
-		plugins: [tailwind(), rawFonts([".ttf", ".woff"])],
+		plugins: [tailwind(), rawFonts([".ttf", ".woff"]), pagefindDevIndex()],
 	},
 });
+
+function pagefindDevIndex() {
+	return {
+		name: "pagefind-dev-index",
+		configureServer(server: {
+			middlewares: {
+				use: (
+					path: string,
+					handler: (
+						req: IncomingMessage,
+						res: ServerResponse,
+						next: (error?: unknown) => void,
+					) => void,
+				) => unknown;
+			};
+		}) {
+			const indexDir = path.resolve("dist/pagefind");
+			server.middlewares.use("/pagefind", (req, res, next) => {
+				const pathname = new URL(req.url ?? "/", "http://localhost").pathname;
+				const file = path.resolve(indexDir, `.${pathname}`);
+				if (!file.startsWith(`${indexDir}${path.sep}`) || !fs.existsSync(file)) return next();
+				const contentType = file.endsWith(".js")
+					? "text/javascript"
+					: file.endsWith(".json")
+						? "application/json"
+						: file.endsWith(".wasm")
+							? "application/wasm"
+							: "application/octet-stream";
+				res.setHeader("Content-Type", contentType);
+				fs.createReadStream(file).on("error", next).pipe(res);
+			});
+		},
+	};
+}
 
 function rawFonts(ext: string[]) {
 	return {

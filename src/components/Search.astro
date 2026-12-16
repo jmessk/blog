@@ -4,7 +4,6 @@ import "@/styles/blocks/search.css";
 
 <script>
 	(() => {
-		if (import.meta.env.DEV) return;
 		const onIdle = window.requestIdleCallback || ((cb) => setTimeout(cb, 1));
 		onIdle(async () => {
 			await import("@pagefind/component-ui");
