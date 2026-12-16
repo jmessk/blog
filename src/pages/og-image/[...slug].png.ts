@@ -4,7 +4,6 @@ import sharp from "sharp";
 import RobotoMonoBold from "@/assets/roboto-mono-700.ttf";
 import RobotoMono from "@/assets/roboto-mono-regular.ttf";
 import { getAllPosts } from "@/data/post";
-import { getFormattedDate } from "@/utils/date";
 import { readCache, writeToCache } from "./_cacheUtil";
 import { ogMarkup } from "./_ogMarkup";
 
@@ -37,10 +36,8 @@ export async function GET(context: APIContext) {
 	let pngBuffer = readCache(title, pubDate);
 	if (!pngBuffer) {
 		console.info(`Generating new OG image for: ${title}`);
-		const postDate = getFormattedDate(pubDate, {
-			month: "long",
-			weekday: "long",
-		});
+		// Use digits and hyphens supported by the bundled Roboto Mono font.
+		const postDate = pubDate.toISOString().slice(0, 10);
 		const svg = await satori(ogMarkup(title, postDate), ogOptions);
 		pngBuffer = await sharp(Buffer.from(svg)).png().toBuffer();
 		writeToCache(title, pubDate, pngBuffer);
