@@ -144,6 +144,10 @@
 	}
 
 	.article-prose {
+		img {
+			border-radius: 0.875rem;
+		}
+
 		h1 {
 			--heading-marker: "#";
 		}

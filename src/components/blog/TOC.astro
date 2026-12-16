@@ -9,10 +9,10 @@ interface Props {
 
 const { headings } = Astro.props;
 
-const toc = generateToc(headings);
+const toc = generateToc(headings, { maxHeadingLevel: 3 });
 ---
 
-<details open class="lg:sticky lg:top-[calc(var(--header-compact-height)+0.5rem)] lg:order-2 lg:-me-32 lg:basis-64">
+<details open class="bg-global-text/5 rounded-[0.875rem] p-4 lg:sticky lg:top-[calc(var(--header-compact-height)+0.5rem)] lg:order-2 lg:-me-32 lg:basis-64">
 	<summary class="title hover:marker:text-accent cursor-pointer text-lg">Table of Contents</summary>
 	<nav class="ms-4 lg:w-full">
 		<ol class="mt-4">
